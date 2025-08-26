@@ -24,7 +24,9 @@ cp .env.sample .env
 3. **Load your Excel**
 Place your Excel(s) in the project folder and run:
 ```bash
-python ingest_excel.py --students Students.xlsx --mentors Mentors.xlsx
+python ingest_p11_excel_v3.py --excel "P11 Test User Data.xlsx绝对路径"
+
+或者 python ingest_p11_excel_v3.py --file "P11 Test User Data.xlsx绝对路径"
 ```
 - The loader maps headers by meaning (case/space-insensitive) to canonical fields:
   - `name`, `email`, `country`, `region`, `track`, `year_level`, `timezone`, `interests`
