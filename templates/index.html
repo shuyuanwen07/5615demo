@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>UniHub Grouping Demo</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  </head>
+  <body class="bg-light">
+    <div class="container py-4">
+      <h1 class="mb-3">Matching Algorithm — Students in Groups</h1>
+      <p class="text-muted">选择 Track、设置组大小，分配并可保存结果到 MongoDB。</p>
+
+      <div class="row g-3 align-items-end mb-3">
+        <div class="col-md-3">
+          <label class="form-label">Track</label>
+          <select id="trackSelect" class="form-select"></select>
+          <div class="form-text">不在列表的学生自动进入 GLOBAL。</div>
+        </div>
+        <div class="col-md-2">
+          <label class="form-label">最小组人数</label>
+          <input type="number" id="minSize" class="form-control" value="3" min="2" max="10">
+        </div>
+        <div class="col-md-2">
+          <label class="form-label">最大组人数</label>
+          <input type="number" id="maxSize" class="form-control" value="5" min="2" max="10">
+        </div>
+        <div class="col-md-2 form-check mt-4">
+          <input class="form-check-input" type="checkbox" id="clearCheck">
+          <label class="form-check-label" for="clearCheck">清除并重新组队</label>
+        </div>
+        <div class="col-md-3">
+          <label class="form-label">Run 标签（可选）</label>
+          <input type="text" id="runLabel" class="form-control" placeholder="例如：第一次演示">
+        </div>
+      </div>
+
+      <div class="row g-3 align-items-center mb-4">
+        <div class="col-md-3 form-check">
+          <input class="form-check-input" type="checkbox" id="saveCheck">
+          <label class="form-check-label" for="saveCheck">保存分组到数据库</label>
+        </div>
+        <div class="col-md-3 d-grid">
+          <button id="assignBtn" class="btn btn-primary">分配组队</button>
+        </div>
+        <div class="col-md-3 d-grid">
+          <button id="loadLatestBtn" class="btn btn-outline-secondary">加载最近一次保存的结果</button>
+        </div>
+      </div>
+
+      <div id="counts" class="mb-3 small text-muted"></div>
+
+      <div class="table-responsive">
+        <table class="table table-striped table-hover align-middle">
+          <thead class="table-dark">
+            <tr>
+              <th>Group ID</th>
+              <th>Name</th>
+              <th>Email</th>
+              <th>Country</th>
+              <th>Region</th>
+              <th>Track</th>
+              <th>Year</th>
+              <th>Timezone</th>
+              <th>Interests</th>
+            </tr>
+          </thead>
+          <tbody id="resultBody"></tbody>
+        </table>
+      </div>
+
+      <div id="unassignedBox" class="mt-4"></div>
+    </div>
+
+    <script src="/static/main.js"></script>
+  </body>
+</html>
